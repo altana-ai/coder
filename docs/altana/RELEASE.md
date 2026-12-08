@@ -68,6 +68,12 @@ verifies the CLI it downloads against that key, so a binary we compile always
 fails with "Signed digest did not match". This only works while every patch is
 server-side; patching CLI, agent, or SSH code would bring the warning back.
 
+Coder Desktop also runs the CLI it downloads and refuses the server unless
+`/api/v2/buildinfo` reports the same version. The workflow stamps the embedded
+CLI's version into the server with `build_go.sh --client-version`, so
+`version` there matches it, and `server_version` (and `coder version` on the
+server) keeps the `-altana.<n>` tag.
+
 Dev and prod can be on different versions: keep one `patch/altana-v<version>` branch per
 base, apply a new patch to each, and dispatch once each (e.g. `v2.36.4-altana.1` for dev,
 `v2.35.7-altana.1` for prod). `release-ci` never changes between versions.
