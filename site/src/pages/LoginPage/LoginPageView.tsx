@@ -65,7 +65,7 @@ export const LoginPageView: React.FC<LoginPageViewProps> = ({
 					<div>
 						Copyright &copy; {new Date().getFullYear()} Coder Technologies, Inc.
 					</div>
-					<div>{buildInfo?.version}</div>
+					<div>{buildInfo?.server_version}</div>
 					{tosAccepted && (
 						<TermsOfServiceLink url={authMethods?.terms_of_service_url} />
 					)}

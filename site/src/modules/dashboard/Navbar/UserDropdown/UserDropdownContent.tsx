@@ -137,7 +137,7 @@ export const UserDropdownContent: React.FC<UserDropdownContentProps> = ({
 							rel="noreferrer"
 						>
 							<span className="flex-1">
-								{buildInfo?.version}
+								{buildInfo?.server_version}
 								<span className="sr-only"> (opens in new tab)</span>
 							</span>
 							<SquareArrowOutUpRightIcon className="size-icon-xs!" />

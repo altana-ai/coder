@@ -30,6 +30,8 @@ var (
 	// Injected with ldflags at build, see scripts/build_go.sh
 	tag  string
 	agpl string // either "true" or "false", ldflags does not support bools
+	// Set when the embedded client binaries are not built from this source.
+	clientVersion string
 )
 
 const (
@@ -67,6 +69,16 @@ func Version() string {
 		}
 	})
 	return version
+}
+
+// ClientVersion returns the version the client binaries served at /bin
+// report. Coder Desktop refuses a server whose reported version differs from
+// that binary's, so builds that embed clients from another build set it.
+func ClientVersion() string {
+	if clientVersion != "" {
+		return clientVersion
+	}
+	return Version()
 }
 
 // VersionsMatch compares the two versions. It assumes the versions match if

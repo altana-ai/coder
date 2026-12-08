@@ -21358,6 +21358,10 @@ const docTemplate = `{
                     "description": "ProvisionerAPIVersion is the current version of the Provisioner API",
                     "type": "string"
                 },
+                "server_version": {
+                    "description": "ServerVersion is the version the server binary was built as. It differs\nfrom Version when the client binaries the server serves come from another build.",
+                    "type": "string"
+                },
                 "telemetry": {
                     "description": "Telemetry is a boolean that indicates whether telemetry is enabled.",
                     "type": "boolean"
