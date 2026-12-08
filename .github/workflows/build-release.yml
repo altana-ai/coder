@@ -139,6 +139,21 @@ jobs:
             gpgv --keyring "$RUNNER_TEMP/coder-release.gpg" \
               "site/out/bin/${name}.asc" "site/out/bin/${name}"
           done
+          # Coder Desktop refuses a server whose /api/v2/buildinfo version differs
+          # from the CLI it downloads, so the server reports the embedded CLI's.
+          chmod +x site/out/bin/coder-linux-amd64
+          client_version="$(site/out/bin/coder-linux-amd64 version --output=json | jq -r .version)"
+          if [[ "$client_version" != "v${base}+"* ]]; then
+            echo "Embedded CLI reports '${client_version}', want v${base}+<commit>" >&2
+            exit 1
+          fi
+          client_version_args=()
+          if grep -q -- '--client-version' scripts/build_go.sh; then
+            client_version_args=(--client-version "$client_version")
+            echo "$client_version" > "$RUNNER_TEMP/client_version"
+          else
+            echo "::warning::This ref's build_go.sh has no --client-version, so Coder Desktop cannot connect to this build."
+          fi
           ( cd site/out/bin
             sha256sum "${clients[@]}" > "$GITHUB_WORKSPACE/out/coder_${TAG}_client_sha256.txt"
             openssl dgst -r -sha1 coder-* | tee coder.sha1
@@ -151,7 +166,7 @@ jobs:
           mkdir -p out
           for arch in arm64 amd64; do
             ./scripts/build_go.sh --os linux --arch "$arch" \
-              --version "$version" --output "out/coder_${TAG}_linux_${arch}"
+              --version "$version" "${client_version_args[@]}" --output "out/coder_${TAG}_linux_${arch}"
             (cd out && sha256sum "coder_${TAG}_linux_${arch}" > "coder_${TAG}_linux_${arch}.sha256")
           done
           ls -la out
@@ -178,6 +193,11 @@ jobs:
             echo "release, verified against Coder's release key at build time; their sha256s are"
             echo "in \`coder_${TAG}_client_sha256.txt\`."
             echo
+            if [ -s "$RUNNER_TEMP/client_version" ]; then
+              echo "\`/api/v2/buildinfo\` reports \`version\` as that CLI's \`$(cat "$RUNNER_TEMP/client_version")\`, which"
+              echo "Coder Desktop requires, and \`server_version\` as \`${TAG}\`."
+              echo
+            fi
             echo "- Go: \`$(go version | awk '{print $3}')\`"
             echo "- Workflow: [run ${GITHUB_RUN_ID}](https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})"
           } > notes.md

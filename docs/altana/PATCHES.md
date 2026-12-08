@@ -24,6 +24,7 @@ Cut from upstream `v2.39.4` for DX-5488. Fork SHAs are added after the work-bran
 | build: pin coder/trivy to the random_* preset convergence fix | pin | `github.com/coder/trivy` `65abc049` | Dropped. v2.39.4's `go.mod` pins `coder/trivy` `65abc04915bd` itself. |
 | feat(coderd): confine listed users to an allowlist of routes | altana | `Upstream-PR: none`. Altana-specific (DX-5477). | Carried |
 | feat(coderd): ignore template group ACLs for allowlisted users | altana | `Upstream-PR: none`. Altana-specific (DX-5477). | Carried |
+| feat(coderd): report the embedded client version from /api/v2/buildinfo | altana | `Upstream-PR: none`. Only a fork that serves another build's signed CLI needs it, so Coder Desktop connects (PDI-284). | Added, not yet in a release |
 
 ## patch/altana-v2.38.10 (releases `v2.38.10-altana.1`, `v2.38.10-altana.2`, `v2.38.10-altana.3`)
 
