@@ -767,7 +767,8 @@ func New(options *Options) *API {
 	api.PrebuildsReconciler.Store(&prebuilds.DefaultReconciler)
 	buildInfo := codersdk.BuildInfoResponse{
 		ExternalURL:           buildinfo.ExternalURL(),
-		Version:               buildinfo.Version(),
+		Version:               buildinfo.ClientVersion(),
+		ServerVersion:         buildinfo.Version(),
 		AgentAPIVersion:       AgentAPIVersionREST,
 		ProvisionerAPIVersion: proto.CurrentVersion.String(),
 		DashboardURL:          api.AccessURL.String(),

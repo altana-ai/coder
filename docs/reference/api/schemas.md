@@ -2234,6 +2234,7 @@ AuthorizationObject can represent a "set" of objects, such as: all workspaces in
   "external_url": "string",
   "oauth2_provider": true,
   "provisioner_api_version": "string",
+  "server_version": "string",
   "telemetry": true,
   "upgrade_message": "string",
   "version": "string",
@@ -2252,6 +2253,7 @@ AuthorizationObject can represent a "set" of objects, such as: all workspaces in
 | `external_url`            | string  | false    |              | External URL references the current Coder version. For production builds, this will link directly to a release. For development builds, this will link to a commit. |
 | `oauth2_provider`         | boolean | false    |              | Oauth2 provider reports whether the OAuth 2.1 authorization server is enabled. The dashboard uses it to show or hide OAuth2 navigation.                             |
 | `provisioner_api_version` | string  | false    |              | Provisioner api version is the current version of the Provisioner API                                                                                               |
+| `server_version`          | string  | false    |              | Server version is the version the server binary was built as. It differs from Version when the client binaries the server serves come from another build.           |
 | `telemetry`               | boolean | false    |              | Telemetry is a boolean that indicates whether telemetry is enabled.                                                                                                 |
 | `upgrade_message`         | string  | false    |              | Upgrade message is the message displayed to users when an outdated client is detected.                                                                              |
 | `version`                 | string  | false    |              | Version returns the semantic version of the build.                                                                                                                  |

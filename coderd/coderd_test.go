@@ -55,7 +55,8 @@ func TestBuildInfo(t *testing.T) {
 	buildInfo, err := client.BuildInfo(ctx)
 	require.NoError(t, err)
 	require.Equal(t, buildinfo.ExternalURL(), buildInfo.ExternalURL, "external URL")
-	require.Equal(t, buildinfo.Version(), buildInfo.Version, "version")
+	require.Equal(t, buildinfo.ClientVersion(), buildInfo.Version, "version")
+	require.Equal(t, buildinfo.Version(), buildInfo.ServerVersion, "server version")
 	require.True(t, buildInfo.OAuth2Provider, "coderdtest enables the OAuth2 provider by default")
 }
 

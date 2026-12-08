@@ -2,7 +2,7 @@
 
 # This script builds a single Go binary of Coder with the given parameters.
 #
-# Usage: ./build_go.sh [--version 1.2.3-devel+abcdef] [--os linux] [--arch amd64] [--output path/to/output] [--slim] [--agpl] [--boringcrypto]
+# Usage: ./build_go.sh [--version 1.2.3-devel+abcdef] [--client-version v1.2.3+abcdef] [--os linux] [--arch amd64] [--output path/to/output] [--slim] [--agpl] [--boringcrypto]
 #
 # Defaults to linux:amd64 with slim disabled, but can be controlled with GOOS,
 # GOARCH and CODER_SLIM_BUILD=1. If no version is specified, defaults to the
@@ -29,11 +29,15 @@
 # If the --boringcrypto parameter is specified, builds use boringcrypto instead of
 # the standard go crypto libraries.
 #
+# If the --client-version parameter is specified, /api/v2/buildinfo reports it
+# as the version, for a server that embeds client binaries from another build.
+#
 set -euo pipefail
 # shellcheck source=scripts/lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 version=""
+client_version=""
 os="${GOOS:-linux}"
 arch="${GOARCH:-amd64}"
 output_path=""
@@ -49,12 +53,16 @@ develop_in_coder="${DEVELOP_IN_CODER:-0}"
 
 bin_ident="com.coder.cli"
 
-args="$(getopt -o "" -l version:,os:,arch:,output:,slim,agpl,sign-darwin,sign-windows,boringcrypto,windows-resources,debug -- "$@")"
+args="$(getopt -o "" -l version:,client-version:,os:,arch:,output:,slim,agpl,sign-darwin,sign-windows,boringcrypto,windows-resources,debug -- "$@")"
 eval set -- "$args"
 while true; do
 	case "$1" in
 	--version)
 		version="$2"
+		shift 2
+		;;
+	--client-version)
+		client_version="$2"
 		shift 2
 		;;
 	--os)
@@ -142,6 +150,9 @@ fi
 ldflags=(
 	-X "'github.com/coder/coder/v2/buildinfo.tag=$version'"
 )
+if [[ -n "$client_version" ]]; then
+	ldflags+=(-X "'github.com/coder/coder/v2/buildinfo.clientVersion=$client_version'")
+fi
 # Disable deubgger information if not building a binary for debuggers.
 if [[ "$debug" == 0 ]]; then
 	ldflags+=(-s -w)

@@ -241,6 +241,7 @@ export const MockBuildInfo: TypesGen.BuildInfoResponse = {
 	provisioner_api_version: "1.1",
 	external_url: "file:///mock-url",
 	version: "v2.99.99",
+	server_version: "v2.99.99",
 	dashboard_url: "https:///mock-url",
 	workspace_proxy: false,
 	upgrade_message: "My custom upgrade message",

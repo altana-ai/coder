@@ -1980,6 +1980,11 @@ export interface BuildInfoResponse {
 	 */
 	readonly version: string;
 	/**
+	 * ServerVersion is the version the server binary was built as. It differs
+	 * from Version when the client binaries the server serves come from another build.
+	 */
+	readonly server_version: string;
+	/**
 	 * DashboardURL is the URL to hit the deployment's dashboard.
 	 * For external workspace proxies, this is the coderd they are connected
 	 * to.

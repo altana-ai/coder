@@ -6,6 +6,7 @@ const baseBuildInfo: BuildInfoResponse = {
 	provisioner_api_version: "1.1",
 	external_url: "https://github.com/coder/coder",
 	version: "",
+	server_version: "",
 	dashboard_url: "https://example.com",
 	workspace_proxy: false,
 	upgrade_message: "",
