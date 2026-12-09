@@ -22,6 +22,7 @@ FROM
 	users
 WHERE
 	id = $1
+	AND deleted = false
 LIMIT
 	1;
 
