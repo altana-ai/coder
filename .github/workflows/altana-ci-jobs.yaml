@@ -111,7 +111,8 @@ jobs:
       - name: Set up mise tools
         uses: ./.github/actions/setup-mise
         with:
-          install-args: "go node pnpm protoc protoc-gen-go"
+          # The runner image's own helm renders the chart goldens differently from the pinned one.
+          install-args: "go node pnpm protoc protoc-gen-go helm"
 
       - name: Install pnpm dependencies
         uses: ./.github/actions/pnpm-install
