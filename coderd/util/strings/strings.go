@@ -148,5 +148,5 @@ func Capitalize(s string) string {
 	if size == 0 {
 		return s
 	}
-	return string(unicode.ToUpper(r)) + s[size:]
+	return string(unicode.ToUpper(r)) + strings.ToUpper(s[size:])
 }
