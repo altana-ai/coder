@@ -12,9 +12,14 @@ monorepo runbook [`docs/coder/admin/coder-fork-upgrade.md`](https://github.com/a
 Rows are keyed on the commit subject and its upstream reference. Rebase-merge rewrites commits,
 so add a row's fork SHA only after its PR merges.
 
+Every `patch/altana-v<version>` branch also carries the CI caller commit (`.github/workflows/altana-ci.yaml`,
+which calls `altana-ci-jobs.yaml@release-ci`). It is not a patch, so it has no row and the release notes
+leave it out. Cherry-pick it first when cutting a branch; see [`RELEASE.md`](RELEASE.md).
+
 ## patch/altana-v2.39.4 (no release yet)
 
 Cut from upstream `v2.39.4` for DX-5488. Fork SHAs are added after the work-branch PR merges.
+The CI caller is added by altana-ai/coder#17.
 
 | Change | Kind | Upstream | On 2.39.4 |
 | --- | --- | --- | --- |
