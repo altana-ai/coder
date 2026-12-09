@@ -187,7 +187,8 @@ jobs:
             echo
             echo "Built from \`${REF}\` at \`$(git rev-parse HEAD)\`. Patches on top of upstream ${base}:"
             echo
-            git log --no-merges --reverse --format='- %s (%h)' "${base}..HEAD"
+            # The CI caller every patch branch carries is not a patch.
+            git log --no-merges --reverse --format='- %s (%h)' "${base}..HEAD" -- . ':(exclude).github/workflows/altana-ci.yaml'
             echo
             echo "Client CLI and agent binaries served at /bin are upstream's signed ${base}"
             echo "release, verified against Coder's release key at build time; their sha256s are"
