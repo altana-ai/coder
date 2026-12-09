@@ -11,6 +11,7 @@ It lives on `release-ci` only. Patch branches are cut from upstream tags and do 
   - `Upstream-Commit: <sha>` for a backport;
   - `Upstream-PR: coder/coder#<n>` for our patch proposed upstream;
   - or `Upstream-PR: none` with the reason in the body.
+- **CI caller**: every patch branch carries `.github/workflows/altana-ci.yaml` as its first commit after the tag, so PRs into it run the fork checks. It is not a patch: no trailer, no ledger entry. See [docs/altana/RELEASE.md](../docs/altana/RELEASE.md#ci).
 - **Merging**: open a PR into the patch branch and merge with rebase, never squash.
 - **Releasing**: release only after the merge, as the next `v<version>-altana.<n>`. Never reuse a tag.
 - **Ledger**: after a patch merges, or an upgrade drops one, update [docs/altana/PATCHES.md](../docs/altana/PATCHES.md) on `release-ci`, recording any drop with its reason.
