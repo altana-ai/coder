@@ -155,6 +155,7 @@ func TestCapitalize(t *testing.T) {
 		{"über", "Über"},
 		{"Hello", "Hello"},
 		{"a", "A"},
+		{"ñandú", "Ñandú"},
 	}
 	for _, tt := range tests {
 		t.Run(fmt.Sprintf("%q", tt.input), func(t *testing.T) {
