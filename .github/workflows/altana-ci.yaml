@@ -1,0 +1,17 @@
+# Fork-only PR CI entry point; upstream's ci.yaml is disabled on this fork.
+# Patch branches carry a copy that calls the jobs file @release-ci. See docs/altana/RELEASE.md#ci.
+name: altana-ci
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: altana-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  altana:
+    uses: ./.github/workflows/altana-ci-jobs.yaml
